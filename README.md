@@ -132,7 +132,7 @@ Higher-tier enemies have higher stagger thresholds and drop better loot.
 give CrucibleEnergy 3     -- Max out Crucible charges
 give BPtoken 5            -- Fully charge Blood Punch
 summon Crucible            -- Spawn a Crucible Energy pickup
-summon PB_Imp1GK           -- Spawn a glory-kill-enabled imp
+summon PB_ImpGK            -- Spawn a glory-kill-enabled imp
 ```
 
 ## Credits

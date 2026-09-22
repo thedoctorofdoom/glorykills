@@ -59,7 +59,6 @@ ACTOR PB_BeamRevGK : PB_BeamRev Replaces PB_BeamRev
 			}
 			return state(0);
 		}
-		"####" "#" 0 A_SpawnItem("HeadshotTarget4", 0, 70, 0)
 		"####" "#" 0
 		Loop
 
@@ -173,7 +172,6 @@ ACTOR PB_DraugrGK : PB_Draugr Replaces PB_Draugr
 			}
 			return state(0);
 		}
-		"####" "#" 0 A_SpawnItem("HeadshotTarget4", 0, 70, 0)
 		"####" "#" 0
 		Loop
   
@@ -287,7 +285,6 @@ ACTOR PB_RevenantGK : PB_Revenant Replaces PB_Revenant
 			}
 			return state(0);
 		}
-		"####" "#" 0 A_SpawnItem("HeadshotTarget4", 0, 70, 0)
 		"####" "#" 0
 		Loop
 	

@@ -59,7 +59,6 @@ ACTOR PB_ImpGK: PB_Imp Replaces PB_Imp
 			}
 			return state(0);
 		}
-		"####" "#" 0 { A_SpawnItem("HeadshotTarget4", 0, 48,0); A_SpawnItem ("LegTarget4", 10); }
 		"####" "#" 0
 		Loop
 		
@@ -163,7 +162,6 @@ actor PB_DarkImpNamiGK : PB_DarkImpNami Replaces PB_DarkImpNami
 			}
 			return state(0);
 		}
-		"####" "#" 0 { A_SpawnItem("HeadshotTarget4", 0, 48,0); A_SpawnItem ("LegTarget4", 10); }
 		"####" "#" 0
 		Loop
 		
@@ -268,7 +266,6 @@ actor PB_DarkImpNetherGK : PB_DarkImpNether Replaces PB_DarkImpNether
 			}
 			return state(0);
 		}
-		"####" "#" 0 { A_SpawnItem("HeadshotTarget4", 0, 48,0); A_SpawnItem ("LegTarget4", 10); }
 		"####" "#" 0
 		Loop
 		
@@ -373,7 +370,6 @@ actor PB_DarkImpSTGK : PB_DarkImpST Replaces PB_DarkImpST
 			}
 			return state(0);
 		}
-		"####" "#" 0 { A_SpawnItem("HeadshotTarget4", 0, 48,0); A_SpawnItem ("LegTarget4", 10); }
 		"####" "#" 0
 		Loop
 		
@@ -478,7 +474,6 @@ actor PB_DarkImpVoidGK : PB_DarkImpVoid Replaces PB_DarkImpVoid
 			}
 			return state(0);
 		}
-		"####" "#" 0 { A_SpawnItem("HeadshotTarget4", 0, 48,0); A_SpawnItem ("LegTarget4", 10); }
 		"####" "#" 0
 		Loop
 		
@@ -583,7 +578,6 @@ Actor DNImpVariant1GK : DNImpVariant1 Replaces DNImpVariant1
 			}
 			return state(0);
 		}
-		"####" "#" 0 { A_SpawnItem("HeadshotTarget4", 0, 48,0); A_SpawnItem ("LegTarget4", 10); }
 		"####" "#" 0
 		Loop
 	
@@ -688,7 +682,6 @@ Actor DNImpVariant2GK : DNImpVariant2 Replaces DNImpVariant2
 			}
 			return state(0);
 		}
-		"####" "#" 0 { A_SpawnItem("HeadshotTarget4", 0, 48,0); A_SpawnItem ("LegTarget4", 10); }
 		"####" "#" 0
 		Loop
 		
@@ -793,7 +786,6 @@ Actor DNImpVariant3GK : DNImpVariant3 Replaces DNImpVariant3
 			}
 			return state(0);
 		}
-		"####" "#" 0 { A_SpawnItem("HeadshotTarget4", 0, 48,0); A_SpawnItem ("LegTarget4", 10); }
 		"####" "#" 0
 		Loop
 		
@@ -900,7 +892,6 @@ ACTOR PB_InfectedImpGK: PB_InfectedImp Replaces PB_InfectedImp
 			}
 			return state(0);
 		}
-		"####" "#" 0 { A_SpawnItem("HeadshotTarget4", 0, 48,0); A_SpawnItem ("LegTarget4", 10); }
 		"####" "#" 0
 		Loop
 	

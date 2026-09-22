@@ -48,18 +48,18 @@ This mod uses **both DECORATE and ZScript**. They serve different roles:
 
 ```
 DECORATE                         ZSCRIPT.zc (Version "5.0")
-├── GLORYKILL.txt                ├── zscript/Monsters/Imps.zc
-├── Crucible.txt                 ├── zscript/Monsters/Sergeants.zc
-├── SOULCUBE.txt                 ├── zscript/Monsters/ZombieMen.zc
-├── RANDOMAMMO.txt               ├── zscript/Monsters/ZombieScientist.zc
-├── ParticleEffect.txt           ├── zscript/Monsters/Cacodemon.zc
-├── CrueltyBonus.txt             ├── zscript/Monsters/Arachnotron.zc
-├── EquipmentLauncher.txt        ├── zscript/Monsters/BaronOfHell.zc
-├── BloodPunch.txt               ├── zscript/Monsters/Commando.zc
-├── HardSettings.txt             ├── zscript/Monsters/HelmetCommando.zc
-├── Monsters/T1-Grunts.txt       ├── zscript/Monsters/Mancubus.zc
-├── Monsters/T1-Imps.txt         ├── zscript/GloryKills/GK_EquipmentHandler.zsc
-├── Monsters/T2-Pinkies.txt      └── zscript/AmmoBonus.zsc
+├── GLORYKILL.txt                ├── zscript/Monsters/Sergeants.zc
+├── Crucible.txt                 ├── zscript/Monsters/ZombieMen.zc
+├── SOULCUBE.txt                 ├── zscript/Monsters/ZombieScientist.zc
+├── RANDOMAMMO.txt               ├── zscript/Monsters/Cacodemon.zc
+├── ParticleEffect.txt           ├── zscript/Monsters/Commando.zc
+├── CrueltyBonus.txt             ├── zscript/Monsters/HelmetCommando.zc
+├── EquipmentLauncher.txt        ├── zscript/GloryKills/GK_EquipmentHandler.zsc
+├── BloodPunch.txt               └── zscript/AmmoBonus.zsc
+├── HardSettings.txt
+├── Monsters/T1-Grunts.txt
+├── Monsters/T1-Imps.txt
+├── Monsters/T2-Pinkies.txt
 ├── Monsters/T3-Arachnos.txt
 ├── Monsters/T3-Fats.txt
 ├── Monsters/T3-Floaters.txt
@@ -372,6 +372,31 @@ PB also added `zscript/Weapons/BaseWeapon_Equipment.zsc` (states `UseEquipment`,
 
 PB's current weapon include order in its `ZSCRIPT.zc` is `BaseWeapon.zc`, `BaseWeapon_Functions.zsc`, `BaseWeapon_Equipment.zsc`, `BaseWeapon_Melee.zsc` (VFS-overridden by this add-on), `BaseWeapon_Executions.zsc`, `BaseWeapon_Barrels.zsc`.
 
+### PB renamed/removed classes and tokens (Sept 2026 sync)
+
+PB dropped the trailing "1" from four monster class names: `PB_Imp1`→`PB_Imp`, `PB_Arachnotron1`→`PB_Arachnotron`, `PB_Baron1`→`PB_Baron`, `PB_Mancubus1`→`PB_Mancubus`. This orphaned four ZScript GK replacement files (`zscript/Monsters/Imps.zc`, `Arachnotron.zc`, `BaronOfHell.zc`, `Mancubus.zc`), which referenced the old names and no longer compiled. In all four cases a DECORATE twin already existed under the current PB name (`PB_ImpGK` in `Monsters/T1-Imps.txt`, `PB_ArachnotronGK` in `Monsters/T3-Arachnos.txt`, `PB_BaronGK` in `Monsters/T4-Nobles.txt`, `PB_MancubusGK` in `Monsters/T3-Fats.txt`), so the fix was to **delete the orphaned ZScript files**, not rename them — renaming would have collided with the existing DECORATE class of the same name. **When a monster rename orphans a GK class, always check for an existing twin under the new name before renaming; delete the orphan if one exists.**
+
+PB also deleted the `Aracnorb` class entirely with no successor, which removed the `AracnorbGK` DECORATE replacement actor in `Monsters/T3-Arachnos.txt` (it had no valid `replaces` target left).
+
+PB's `PB_ExecutionHandlerString()` default branch now checks `monster.FindState("Execution") || monster.FindState("Death.Execution", true)` to choose between `PB_ExecuteGeneric()` and `PB_ExecuteFast()`. Since every GK monster defines `Death.Execution`, unmatched GK monsters correctly fall through to the generic execution rather than the fast one.
+
+PB deleted five inventory tokens this add-on previously referenced: `ADSmode`, `HasCutingWeapon`, `PlayerIsDead`, `KeepLaserDeactivated`, `PB_LockScreenTilt`. GZDoom doesn't hard-fail on an unknown class name in `A_GiveInventory`/`A_TakeInventory` (just a runtime warning), but all references to these five tokens were removed from `zscript/Weapons/BaseWeapon_Melee.zsc` and `zscript/GloryKills/BaseWeapon_Glorykill.zsc` so the add-on no longer depends on removed PB classes.
+
+Two pre-existing dangling `Goto Super::` targets were also fixed: `PB_CyberdemonGK`'s `Death.Crucible` and `Death.BloodPunch` states pointed at `Super::Death.Decaptate`, but PB's `PB_Cyberdemon` defines the label with an underscore, `Death_Decaptate:` — both now point there. `PB_BaronGK`'s `Death.Crucible` pointed at `Super::Death.cut`, but PB's `PB_Baron` has no `Death.Cut:` label, only `Death.CutLess:` — updated accordingly.
+
+Three more pre-existing dangling state/class references surfaced by the same sync (all worth re-checking on future syncs):
+
+- `PB_ExecuteGK()` in [zscript/GloryKills/BaseWeapon_Glorykill.zsc](zscript/GloryKills/BaseWeapon_Glorykill.zsc) used to gate barrel-carry with `CountInv("GrabbedBarrel")`/`"GrabbedFlameBarrel"`/`"GrabbedIceBarrel")` — three separate Inventory classes that no longer exist in PB. PB now represents all barrel-carry state with a single `PB_BarrelToken` (see `zscript/Decorations/Barrels.zsc`, with `TYPE_EXPLOSIVE`/`TYPE_BURNING`/`TYPE_FROZEN` subtypes), and PB's own code gates on it with `if(FindInventory("PB_BarrelToken")) { return; }` (e.g. `zscript/Weapons/BaseWeapon_Functions.zsc` line ~1666). The add-on now mirrors that exact idiom.
+- `PB_MancubusGK`'s `Pain.BloodPunch` (`Monsters/T3-Fats.txt`) pointed at `Super::Pain.ExtremePunches`, but PB's ZScript `PB_Mancubus` defines the label with an underscore, `Pain_ExtremePunches:` (unlike every other monster in PB, which uses the dotted form) — fixed to match. `PB_DaedabusGK` and `PB_VolcabusGK` in the same file use the same `Goto Super::Pain.ExtremePunches` text but are unaffected — they inherit from `Fatso`/no PB parent, not `PB_Mancubus`, so the dotted label resolves fine for them; do not "fix" those two.
+- `PB_AfritGK`'s `Death.GloryKill` state (`Monsters/T3-Floaters.txt`) pointed at a bare `Death.Fatality`, which doesn't exist anywhere in `PB_Afrit`'s inheritance chain. This state is effectively dead code: the `GloryKill` damage type (from the long-unused `GloryKillPuff` actor) is never actually applied by any code path — the add-on's real execution flow uses `A_Die("Execution")`, which triggers `Death.Execution` instead. Retargeted to `Super::Death.Execution` so it no longer emits a compile warning, but functionally this state remains unreachable.
+- `PB_CyberdemonGK`'s `Pain.BloodPunch` (`Monsters/Tz-Bosses.txt`) pointed at `Super::Pain`, but PB's ZScript `PB_Cyberdemon` has no plain `Pain:` label at all (only `Pain_Killme`, `Pain_Siphon`, `Pain_Taunt`) — bosses converted to ZScript dropped the generic pain flinch. Retargeted to `Goto See` (resume normal AI) instead. The other four bosses in the same file (`PB_AnnihilatorGK`, `PB_MastermindGK`, `PB_DemolisherGK`, `PB_JuggernautGK`) all have valid plain `Pain:` labels on their DECORATE parents and were left untouched.
+
+**Known non-blocking warning, not fixed:** many monster files (`Monsters/T1-Grunts.txt`, `T1-Imps.txt`, `T3-Fats.txt`, `T3-Revies.txt`, `T4-Nobles.txt`) spawn cosmetic hitbox-helper actors `HeadshotTarget4`, `HeadshotTarget4b`, `LegTarget4` in their `StagLooper` states. PB deleted this entire numbered-hitbox-helper subsystem (`actors/Hitboxes/HEAD_SYS.dec` now only defines a generic `HeadshotTargetBase` plus two unrelated physics subclasses; the sibling `LEGBOX.dec` is gone entirely, with no successor). `A_SpawnItem` with an unknown class name is a harmless no-op at runtime (compile-time warning only, not an error), so this doesn't block loading or gameplay — but the cosmetic effect these spawns were meant to produce no longer exists on current `PB_Staging`. Removing ~40 scattered `A_SpawnItem("HeadshotTarget4...")`/`"LegTarget4"` call sites was left for a follow-up pass rather than guessed at here, since it's unclear whether the intent can be replicated against PB's new `HeadshotTargetBase` or should simply be deleted.
+
+### PB's power-sphere drop items were renamed with a `PB_` prefix (Sept 2026 sync)
+
+A headless smoke test surfaced 22 `Undefined drop item class` warnings for `DoubleSphere` and `HasteSphere`, referenced via `DropItem` on 11 elite/infernal monster GK variants across `Monsters/T2-Pinkies.txt`, `T3-Arachnos.txt`, `T3-Fats.txt`, `T3-Floaters.txt`, `T4-Nobles.txt`, and `T4-Viles.txt` (e.g. `PB_ArchvileGK`, `PB_CyberBaronGK`, `PB_EliteArachnotronGK`, `PB_MeanDemonGK`). A full-text search of the current PB snapshot found zero references to `DoubleSphere`/`HasteSphere` under those exact names anywhere in PB — but PB's `zscript/Items/PowerUps/Powerups.zsc` defines live equivalents `PB_Doomsphere` (a damage-multiplier powerup, tagged "Quad Damage") and `PB_Haste` (a speed powerup). Confirming the rename: PB's own current monster DECORATE files (e.g. `actors/Monsters/T2-Pinkies/MeanDemon.dec`, `actors/Monsters/T4-Viles/ARCHVILE.dec`) drop `PB_Haste`/`PB_DoomSphere` from the exact same monsters, at the exact same drop counts, that this add-on's `...GK` twins were dropping `HasteSphere`/`DoubleSphere` from — proof this add-on was forked from an older PB revision that used the unprefixed names before PB adopted its current `PB_`-prefixed naming convention for powerups. All 22 dangling references were retargeted from `DropItem "HasteSphere"`/`DropItem "DoubleSphere"` to `DropItem "PB_Haste"`/`DropItem "PB_DoomSphere"` (drop counts unchanged) in the six affected `Monsters/*.txt` files. `Monsters/T4-Viles_Backup.txt` has the same stale strings but was left untouched — it is not included by `DECORATE` (see Known Issues and Quirks). One monster, `PB_MechDemonGK`, drops these spheres in the add-on but PB's current `actors/Monsters/T2-Pinkies/MechDemon.dec` no longer drops them from that monster at all — that's an independent PB balance choice on their side, not evidence the classes are gone, so the rename was applied there too rather than deleting the lines.
+
 ---
 
 ## Known Issues and Quirks
@@ -384,7 +409,7 @@ PB's current weapon include order in its `ZSCRIPT.zc` is `BaseWeapon.zc`, `BaseW
 - `zscript/Monsters/BuffedCacoGK.zc` and `BuffedArachnoGK.zc` were deleted in the Sept 2026 sync — their parents `PB_CacodemonBuffed` / `PB_Arachnotron1Buffed` no longer exist upstream (PB merged the buffed states into the base classes). `Monsters/T4-Viles_Backup.txt` still references the removed `PB_FleshWizard` and `PB_Icevile`, but is not included by `DECORATE`
 - Local build/test helpers live in `tools/`: `Pack-GloryKills.ps1` (Windows, rebuilds the load-folder zip). `smoke-test-macos.sh` (macOS headless compile + MAP01 run) also lives there but is gitignored — it's a machine-specific local harness, not tracked in the remote repo. Neither is shipped content
 - The `be_StaggerLenght` CVar has a typo ("Lenght" vs "Length") — changing it would break saved configs
-- **RESOLVED (Sept 2026) — "monster vanishes on glory kill".** This was long recorded as a bug in `Death.Execution` states that use invisible `TNT1` frames with `Stop` instead of visible frames with `Goto Super::Death.SSG`, and `PB_Imp1GK` was "fixed" by giving it visible frames. That diagnosis was wrong. Vanishing is PB's *intended* design for the monsters it has bespoke fatalities for: PB's player-side `Execution_*` overlay spawns a `PB_<Monster>_Execution_*` prop actor that carries all the visuals, so the real monster is meant to disappear. The monster looked like it vanished into nothing only because the execution dispatcher was never routing to the bespoke overlay (see Compatibility Notes). With `GK_ExecutionHandlerString()` in place, `PB_Imp1GK`, `PB_ShotgunGuyGK`, `PB_ZombieManGK`, `PB_HelmetZombiemanGK`, `PB_PistolZombieman1GK` and `PB_PistolZombieman2GK` have been returned to the vanish pattern deliberately. Do not "fix" them back to visible frames.
+- **RESOLVED (Sept 2026) — "monster vanishes on glory kill".** This was long recorded as a bug in `Death.Execution` states that use invisible `TNT1` frames with `Stop` instead of visible frames with `Goto Super::Death.SSG`, and `PB_ImpGK` was "fixed" by giving it visible frames. That diagnosis was wrong. Vanishing is PB's *intended* design for the monsters it has bespoke fatalities for: PB's player-side `Execution_*` overlay spawns a `PB_<Monster>_Execution_*` prop actor that carries all the visuals, so the real monster is meant to disappear. The monster looked like it vanished into nothing only because the execution dispatcher was never routing to the bespoke overlay (see Compatibility Notes). With `GK_ExecutionHandlerString()` in place, `PB_ImpGK`, `PB_ShotgunGuyGK`, `PB_ZombieManGK`, `PB_HelmetZombiemanGK`, `PB_PistolZombieman1GK` and `PB_PistolZombieman2GK` have been returned to the vanish pattern deliberately. Do not "fix" them back to visible frames.
   - The correct rule: a GK monster's `Death.Execution` should vanish **only if** its PB parent's does. Check the parent before changing one. `PB_CarbineZombiemanGK` and `PB_PlasmaZombieGK` keep visible frames because PB routes them to the generic execution, and `PB_CacodemonGK` keeps visible frames because PB's own `PB_Cacodemon.Death.Execution` plays `HEA1` frames and ends in `Goto Death.SSG`.
 - A related but distinct failure mode is **sprite-prefix mismatch** in `Death.Execution`: the state has visible frames, but uses a vanilla Doom sprite prefix (e.g. `HEAD` for Cacodemon, `POSS` for zombies) instead of PB's redesigned sprite prefix (e.g. `HEA1`). The monster briefly "reverts to its vanilla appearance" during the execution windup before `Super::Death.*` takes over. `PB_CacodemonGK` was fixed — swapped `HEAD A 4` / `HEAD F 21` → `HEA1 BC 4` / `HEA1 E 21` in [zscript/Monsters/Cacodemon.zc](zscript/Monsters/Cacodemon.zc) to match PB's own `PB_Cacodemon.Death.Execution`. When a GK monster is supposed to keep visible frames, check its sprite prefixes against the parent PB class's `See`/`Spawn`/`Death.Execution` states.
 - State labels and class names are **case-insensitive** in GZDoom/UZDoom. `Goto Super::Death.cut` resolves to a parent's `Death.Cut:` label without issue — PB itself defines both spellings for the single `Cut` damage type. Do not "normalize" these; it is churn, not a fix. The same applies to `BPToken`/`BPtoken` and `ADSmode`/`ADSMode`.

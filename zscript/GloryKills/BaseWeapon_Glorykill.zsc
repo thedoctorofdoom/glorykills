@@ -26,7 +26,7 @@ extend class PB_WeaponBase
 				return PB_ExecuteZombieMan();
 
 			// Imp
-			case 'PB_Imp1GK':
+			case 'PB_ImpGK':
 				return PB_ExecuteImp();
 
 			// Shotgun Guy
@@ -43,7 +43,7 @@ extend class PB_WeaponBase
 	}
 
     action void PB_ExecuteGK() {
-		if(CountInv("GrabbedBarrel") >= 1 || CountInv("GrabbedFlameBarrel") >= 1 || CountInv("GrabbedIceBarrel") >= 1) { return; }
+		if(FindInventory("PB_BarrelToken")) { return; }
 	
 //         CVar experimental_settings = CVar.FindCVar('pb_experimental');
 		
@@ -142,7 +142,6 @@ extend class PB_WeaponBase
 				{
 					A_TakeInventory("Zoomed",1);
 					A_ZoomFactor(1.0);
-					A_TakeInventory("ADSmode",1);
 					A_StopSound(1);
 					A_StopSound(6);
 					return ResolveState("Crucible");
@@ -165,7 +164,6 @@ extend class PB_WeaponBase
 			SCL0 A 0 {
 					A_TakeInventory("Zoomed",1);
 					A_ZoomFactor(1.0);
-					A_TakeInventory("ADSmode",1);
 					A_TakeInventory("BloodPunchKilled");
 					// A_Overlay(-1000, "FirstPersonLegsStand");
 			}
@@ -336,7 +334,6 @@ extend class PB_WeaponBase
 					}
 					A_TakeInventory("Zoomed",1);
 					A_ZoomFactor(1.0);
-					A_TakeInventory("ADSmode",1);
 					return ResolveState("UseFlameBelch");
 				}
 				if(CountInv("DoIceBomb") > 0)
@@ -347,7 +344,6 @@ extend class PB_WeaponBase
 					}
 					A_TakeInventory("Zoomed",1);
 					A_ZoomFactor(1.0);
-					A_TakeInventory("ADSmode",1);
 					return ResolveState("UseIceBomb");
 				}
 				return ResolveState(null);
@@ -478,7 +474,6 @@ extend class PB_WeaponBase
 				{
 					A_TakeInventory("Zoomed",1);
 					A_ZoomFactor(1.0);
-					A_TakeInventory("ADSmode",1);
 					return ResolveState("PerformExecution");
 				}
 				return ResolveState(null);

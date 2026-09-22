@@ -33,19 +33,7 @@ Actor SC_CryoGrenade : PB_FragGrenade
 
 	Bounce:
 	   TNT1 A 0
-	   TNT1 A 0 {
-			If(GetCvar("pb_sglgrenadeimpact") == 1)
-			{ 
-			Return State("Death");
-			}
-			Else If(GetCvar("pb_sglgrenadeimpact") >=2)
-			{
-			A_Stop;
-			Return State("Rest");
-			}
-			Return State("");
-			}
-	   Goto Spawn
+	   TNT1 A 0 { Return State("Death"); }
 	Rest:
 	   GRNP A 35 Bright Light("SGL_CRYO")
 	DetonateGKCryoGrenade:

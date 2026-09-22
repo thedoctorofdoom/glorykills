@@ -10,7 +10,7 @@ ACTOR PB_CyberdemonGK: PB_Cyberdemon Replaces PB_Cyberdemon
 	
 	Death.Crucible:
 		TNT1 A 0 A_SpawnItemEx("GlorySawPinataMax",0,0,Height / 2,random(0,8),0,random(0,8),random(0,360))
-		Goto Super::Death.Decaptate
+		Goto Super::Death_Decaptate
 	
 	Death.BloodPunch:
 		TNT1 A 0 A_GiveToTarget("BloodPunchKilled",1)
@@ -20,7 +20,7 @@ ACTOR PB_CyberdemonGK: PB_Cyberdemon Replaces PB_Cyberdemon
 		TNT1 A 0	A_SpawnItemEx("BloodpunchWave", 0, 0, Height / 2, 0, 0, 0, 0, SXF_CLIENTSIDE|SXF_TRANSFERPITCH)
 		TNT1 A 0	A_SpawnItemEx("BloodpunchWave", 0, 0, Height / 2, 0, 0, 0, 0, SXF_CLIENTSIDE|SXF_TRANSFERPITCH)
 		TNT1 A 0 A_SpawnItemEx("GlorySawPinataMax",0,0,Height / 2,random(0,8),0,random(0,8),random(0,360))
-		Goto Super::Death.Decaptate	
+		Goto Super::Death_Decaptate	
 		
 	Pain.BloodPunch:
 		TNT1 A 0 A_GiveToTarget("BloodPunchKilled",1)
@@ -29,7 +29,7 @@ ACTOR PB_CyberdemonGK: PB_Cyberdemon Replaces PB_Cyberdemon
 		TNT1 A 0	A_SpawnItemEx("BloodpunchWave", 0, 0, Height / 2, 0, 0, 0, 0, SXF_CLIENTSIDE|SXF_TRANSFERPITCH)
 		TNT1 A 0	A_SpawnItemEx("BloodpunchWave", 0, 0, Height / 2, 0, 0, 0, 0, SXF_CLIENTSIDE|SXF_TRANSFERPITCH)
 		TNT1 A 0	A_SpawnItemEx("BloodpunchWave", 0, 0, Height / 2, 0, 0, 0, 0, SXF_CLIENTSIDE|SXF_TRANSFERPITCH)
-		Goto Super::Pain
+		Goto See
 	}
 }
 

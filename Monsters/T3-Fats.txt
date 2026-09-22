@@ -1,7 +1,7 @@
 Actor PB_DaedabusGK: PB_Daedabus replaces PB_Daedabus
 {
-	DropItem "HasteSphere" 4
-	DropItem "DoubleSphere" 4
+	DropItem "PB_Haste" 4
+	DropItem "PB_DoomSphere" 4
 	DropItem "Demonpickup2" 80
 	DropItem "Demonpickup2" 30
 	DropItem "Demonpickup2" 250
@@ -62,7 +62,6 @@ Actor PB_DaedabusGK: PB_Daedabus replaces PB_Daedabus
 			}
 			return state(0);
 		}
-		"####" "#" 0 A_SpawnItem("HeadshotTarget4", 24, 62, 0)
 		"####" "#" 0
 		Loop
 		
@@ -175,7 +174,6 @@ ACTOR PB_MancubusGK: PB_Mancubus Replaces PB_Mancubus
 			}
 			return state(0);
 		}
-		"####" "#" 0 A_SpawnItem("HeadshotTarget4", 24, 62, 0)
 		"####" "#" 0
 		Loop
 		
@@ -209,7 +207,7 @@ ACTOR PB_MancubusGK: PB_Mancubus Replaces PB_Mancubus
 		TNT1 A 0	A_SpawnItemEx("BloodpunchWave", 0, 0, Height / 2, 0, 0, 0, 0, SXF_CLIENTSIDE|SXF_TRANSFERPITCH)
 		TNT1 A 0	A_SpawnItemEx("BloodpunchWave", 0, 0, Height / 2, 0, 0, 0, 0, SXF_CLIENTSIDE|SXF_TRANSFERPITCH)
 		TNT1 A 0	A_SpawnItemEx("BloodpunchWave", 0, 0, Height / 2, 0, 0, 0, 0, SXF_CLIENTSIDE|SXF_TRANSFERPITCH)
-		Goto Super::Pain.ExtremePunches
+		Goto Super::Pain_ExtremePunches
 		
 	Death.Execution:
 		TNT1 A 0 {
@@ -233,8 +231,8 @@ Actor PB_VolcabusGK : PB_Volcabus replaces PB_Volcabus
 	DropItem "Demonpickup2" 50
 	DropItem "Demonpickup2" 50
 	DropItem "Demonpickup2" 250
-	DropItem "HasteSphere" 4
-	DropItem "DoubleSphere" 4
+	DropItem "PB_Haste" 4
+	DropItem "PB_DoomSphere" 4
 	DropItem "Crucible" 3
 	WoundHealth 210
    
@@ -292,7 +290,6 @@ Actor PB_VolcabusGK : PB_Volcabus replaces PB_Volcabus
 			}
 			return state(0);
 		}
-		"####" "#" 0 A_SpawnItem("HeadshotTarget4", 24, 62, 0)
 		"####" "#" 0
 		Loop
    

@@ -101,8 +101,8 @@ ACTOR PB_DemonGK: PB_Demon Replaces PB_Demon
 
 Actor PB_MeanDemonGK : PB_MeanDemon Replaces PB_MeanDemon
 {
-	DropItem "HasteSphere" 3
-	DropItem "DoubleSphere" 2
+	DropItem "PB_Haste" 3
+	DropItem "PB_DoomSphere" 2
 	DropItem "Demonpickup" 150
 	DropItem "Demonpickup" 50
 	DropItem "Crucible" 1
@@ -216,8 +216,8 @@ Actor PB_MeanDemonGK : PB_MeanDemon Replaces PB_MeanDemon
 
 ACTOR PB_MechDemonGK: PB_MechDemon Replaces PB_MechDemon
 {
-	DropItem "HasteSphere" 3
-	DropItem "DoubleSphere" 2
+	DropItem "PB_Haste" 3
+	DropItem "PB_DoomSphere" 2
 	DropItem "Demonpickup" 150
 	DropItem "Demonpickup" 100
 	DropItem "Crucible" 1

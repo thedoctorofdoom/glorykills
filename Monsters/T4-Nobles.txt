@@ -59,13 +59,12 @@ ACTOR PB_BaronGK : PB_Baron Replaces PB_Baron
 			}
 			return state(0);
 		}
-		"####" "#" 0 A_SpawnItem("HeadshotTarget4b", 0, 66,0)
 		"####" "#" 0
 		Loop
 	
 	Death.Crucible:
 		TNT1 A 0 A_SpawnItemEx("GlorySawPinataMed",0,0,Height / 2,random(0,8),0,random(0,8),random(0,360))
-		Goto Super::Death.cut
+		Goto Super::Death.CutLess
 	
 	Death.GloryFire:
 		TNT1 A 0 A_SpawnItemEx("FlamePinataSpawnHigh",0,0,Height / 2,random(0,8),0,random(0,8),random(0,360))
@@ -174,7 +173,6 @@ ACTOR PB_BelphegorGK : PB_Belphegor replaces PB_Belphegor
 			}
 			return state(0);
 		}
-		"####" "#" 0 A_SpawnItem("HeadshotTarget4b", 0, 66,0)
 		"####" "#" 0
 		Loop
 		
@@ -229,8 +227,8 @@ ACTOR PB_BelphegorGK : PB_Belphegor replaces PB_Belphegor
 
 ACTOR PB_CyberBaronGK: PB_CyberBaron replaces PB_CyberBaron
 {
-	DropItem "HasteSphere" 8
-	DropItem "DoubleSphere" 7
+	DropItem "PB_Haste" 8
+	DropItem "PB_DoomSphere" 7
 	DropItem "Crucible" 4
 	WoundHealth 250
 	
@@ -288,7 +286,6 @@ ACTOR PB_CyberBaronGK: PB_CyberBaron replaces PB_CyberBaron
 			}
 			return state(0);
 		}
-		"####" "#" 0 A_SpawnItem("HeadshotTarget4b", 0, 56,0)
 		"####" "#" 0
 		Loop
 		
@@ -343,8 +340,8 @@ ACTOR PB_CyberBaronGK: PB_CyberBaron replaces PB_CyberBaron
 
 Actor PB_CyberKnightGK: PB_CyberKnight Replaces PB_CyberKnight
 {
-	DropItem "HasteSphere" 6
-	DropItem "DoubleSphere" 5
+	DropItem "PB_Haste" 6
+	DropItem "PB_DoomSphere" 5
 	DropItem "Demonpickup2" 90
     DropItem "Demonpickup" 196
 	DropItem "Crucible" 4
@@ -404,7 +401,6 @@ Actor PB_CyberKnightGK: PB_CyberKnight Replaces PB_CyberKnight
 			}
 			return state(0);
 		}
-		"####" "#" 0 A_SpawnItem("HeadshotTarget4b", 0, 56,0)
 		"####" "#" 0
 		Loop
   
@@ -459,8 +455,8 @@ Actor PB_CyberKnightGK: PB_CyberKnight Replaces PB_CyberKnight
 
 ACTOR PB_CyberPaladinGK: PB_CyberPaladin replaces PB_CyberPaladin
 {
-	DropItem "HasteSphere" 6
-	DropItem "DoubleSphere" 5
+	DropItem "PB_Haste" 6
+	DropItem "PB_DoomSphere" 5
 	DropItem "Demonpickup2" 90
     DropItem "Demonpickup" 196
 	DropItem "Crucible" 4
@@ -520,7 +516,6 @@ ACTOR PB_CyberPaladinGK: PB_CyberPaladin replaces PB_CyberPaladin
 			}
 			return state(0);
 		}
-		"####" "#" 0 A_SpawnItem("HeadshotTarget4b", 0, 56,0)
 		"####" "#" 0
 		Loop
 		
@@ -635,7 +630,6 @@ Actor PB_InfernusGK : PB_Infernus replaces PB_Infernus
 			}
 			return state(0);
 		}
-		"####" "#" 0 A_SpawnItem("HeadshotTarget4b", 0, 56,0)
 		"####" "#" 0
 		Loop
   
@@ -749,7 +743,6 @@ ACTOR PB_KnightGK : PB_Knight Replaces PB_Knight
 			}
 			return state(0);
 		}
-		"####" "#" 0 A_SpawnItem("HeadshotTarget4b", 0, 56,0)
 		"####" "#" 0
 		Loop
 	
