@@ -66,7 +66,7 @@ ACTOR GK_CrueltyHPBonus : PB_CrueltyHPBonus
 			if (user_timer >= DelayVacuum)
 			{
 				A_RearrangePointers(DefPtr,DefPtr,NullPtr,4);
-				if (A_CheckProximity("Null","PlayerPawn",RadiusPull,1,CPXF_CHECKSIGHT|CPXF_SETTRACER|CPXF_ANCESTOR))
+				if (A_CheckProximity("Null","PlayerPawn",(sv_bonusrange + 32 < RadiusPull) ? RadiusPull : (sv_bonusrange + 32),1,CPXF_CHECKSIGHT|CPXF_SETTRACER|CPXF_ANCESTOR))
 				{
 					return state("Suckage");
 				}
@@ -93,19 +93,16 @@ ACTOR GK_CrueltyHPBonus : PB_CrueltyHPBonus
 		}
 		"####" "#" 1 bright
 		{
-			if (GetDistance(true,TracerPtr) <= sv_bonusrange + 32 && CountInv("ExecutionToken",TracerPtr) == 0 && CountInv("DoGloryMelee",TracerPtr) == 0)
-			{
-				A_ChangeFlag(NOCLIP,true);
-				A_FaceTracer(0,0,0,0,FAF_MIDDLE);
-				A_SetTics(2); A_ChangeVelocity(cos(-pitch)*PSpeed,0,sin(pitch)*PSpeed,CVF_RELATIVE|CVF_REPLACE);
-			}
-			if (GetDistance(true,TracerPtr) <= sv_bonusrange && CountInv("ExecutionToken",TracerPtr) == 0 && CountInv("DoGloryMelee",TracerPtr) == 0)
-			{
-				A_Warp(TracerPtr,0,0,16,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE|WARPF_STOP);
-				A_ChangeFlag(NOCLIP,false);
-				A_ChangeFlag(NOINTERACTION,false);
-				A_ChangeFlag(NOBLOCKMAP,false);
-			}
+			if (CountInv("ExecutionToken",TracerPtr) || CountInv("DoGloryMelee",TracerPtr))
+			{ A_Stop; return state(0); }
+			if (GetDistance(true,TracerPtr) <= (sv_bonusrange < 24 ? 24 : sv_bonusrange))
+			{ A_Warp(TracerPtr,0,0,16,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE|WARPF_STOP);
+			  A_ChangeFlag(NOCLIP,false); A_ChangeFlag(NOINTERACTION,false); A_ChangeFlag(NOBLOCKMAP,false); }
+			else if (GetDistance(true,TracerPtr) <= sv_bonusrange + 32)
+			{ A_ChangeFlag(NOCLIP,true); A_FaceTracer(0,0,0,0,FAF_MIDDLE);
+			  A_SetTics(2); A_ChangeVelocity(cos(-pitch)*PSpeed,0,sin(pitch)*PSpeed,CVF_RELATIVE|CVF_REPLACE); }
+			else
+			{ A_Stop; A_ChangeFlag(NOCLIP,false); }          // stop coasting when out of band
 			return state(0);
 		}
 		BON3 B 3 bright
@@ -122,19 +119,16 @@ ACTOR GK_CrueltyHPBonus : PB_CrueltyHPBonus
 		}
 		"####" "#" 1 bright
 		{
-			if (GetDistance(true,TracerPtr) <= sv_bonusrange + 32 && CountInv("ExecutionToken",TracerPtr) == 0 && CountInv("DoGloryMelee",TracerPtr) == 0)
-			{
-				A_ChangeFlag(NOCLIP,true);
-				A_FaceTracer(0,0,0,0,FAF_MIDDLE);
-				A_SetTics(2); A_ChangeVelocity(cos(-pitch)*PSpeed,0,sin(pitch)*PSpeed,CVF_RELATIVE|CVF_REPLACE);
-			}
-			if (GetDistance(true,TracerPtr) <= sv_bonusrange && CountInv("ExecutionToken",TracerPtr) == 0 && CountInv("DoGloryMelee",TracerPtr) == 0)
-			{
-				A_Warp(TracerPtr,0,0,16,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE|WARPF_STOP);
-				A_ChangeFlag(NOCLIP,false);
-				A_ChangeFlag(NOINTERACTION,false);
-				A_ChangeFlag(NOBLOCKMAP,false);
-			}
+			if (CountInv("ExecutionToken",TracerPtr) || CountInv("DoGloryMelee",TracerPtr))
+			{ A_Stop; return state(0); }
+			if (GetDistance(true,TracerPtr) <= (sv_bonusrange < 24 ? 24 : sv_bonusrange))
+			{ A_Warp(TracerPtr,0,0,16,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE|WARPF_STOP);
+			  A_ChangeFlag(NOCLIP,false); A_ChangeFlag(NOINTERACTION,false); A_ChangeFlag(NOBLOCKMAP,false); }
+			else if (GetDistance(true,TracerPtr) <= sv_bonusrange + 32)
+			{ A_ChangeFlag(NOCLIP,true); A_FaceTracer(0,0,0,0,FAF_MIDDLE);
+			  A_SetTics(2); A_ChangeVelocity(cos(-pitch)*PSpeed,0,sin(pitch)*PSpeed,CVF_RELATIVE|CVF_REPLACE); }
+			else
+			{ A_Stop; A_ChangeFlag(NOCLIP,false); }          // stop coasting when out of band
 			return state(0);
 		}
 		BON3 C 3 bright
@@ -151,19 +145,16 @@ ACTOR GK_CrueltyHPBonus : PB_CrueltyHPBonus
 		}
 		"####" "#" 1 bright
 		{
-			if (GetDistance(true,TracerPtr) <= sv_bonusrange + 32 && CountInv("ExecutionToken",TracerPtr) == 0 && CountInv("DoGloryMelee",TracerPtr) == 0)
-			{
-				A_ChangeFlag(NOCLIP,true);
-				A_FaceTracer(0,0,0,0,FAF_MIDDLE);
-				A_SetTics(2); A_ChangeVelocity(cos(-pitch)*PSpeed,0,sin(pitch)*PSpeed,CVF_RELATIVE|CVF_REPLACE);
-			}
-			if (GetDistance(true,TracerPtr) <= sv_bonusrange && CountInv("ExecutionToken",TracerPtr) == 0 && CountInv("DoGloryMelee",TracerPtr) == 0)
-			{
-				A_Warp(TracerPtr,0,0,16,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE|WARPF_STOP);
-				A_ChangeFlag(NOCLIP,false);
-				A_ChangeFlag(NOINTERACTION,false);
-				A_ChangeFlag(NOBLOCKMAP,false);
-			}
+			if (CountInv("ExecutionToken",TracerPtr) || CountInv("DoGloryMelee",TracerPtr))
+			{ A_Stop; return state(0); }
+			if (GetDistance(true,TracerPtr) <= (sv_bonusrange < 24 ? 24 : sv_bonusrange))
+			{ A_Warp(TracerPtr,0,0,16,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE|WARPF_STOP);
+			  A_ChangeFlag(NOCLIP,false); A_ChangeFlag(NOINTERACTION,false); A_ChangeFlag(NOBLOCKMAP,false); }
+			else if (GetDistance(true,TracerPtr) <= sv_bonusrange + 32)
+			{ A_ChangeFlag(NOCLIP,true); A_FaceTracer(0,0,0,0,FAF_MIDDLE);
+			  A_SetTics(2); A_ChangeVelocity(cos(-pitch)*PSpeed,0,sin(pitch)*PSpeed,CVF_RELATIVE|CVF_REPLACE); }
+			else
+			{ A_Stop; A_ChangeFlag(NOCLIP,false); }          // stop coasting when out of band
 			return state(0);
 		}
 		BON3 B 3 bright
@@ -180,19 +171,16 @@ ACTOR GK_CrueltyHPBonus : PB_CrueltyHPBonus
 		}
 		"####" "#" 1 bright
 		{
-			if (GetDistance(true,TracerPtr) <= sv_bonusrange + 32 && CountInv("ExecutionToken",TracerPtr) == 0 && CountInv("DoGloryMelee",TracerPtr) == 0)
-			{
-				A_ChangeFlag(NOCLIP,true);
-				A_FaceTracer(0,0,0,0,FAF_MIDDLE);
-				A_SetTics(2); A_ChangeVelocity(cos(-pitch)*PSpeed,0,sin(pitch)*PSpeed,CVF_RELATIVE|CVF_REPLACE);
-			}
-			if (GetDistance(true,TracerPtr) <= sv_bonusrange && CountInv("ExecutionToken",TracerPtr) == 0 && CountInv("DoGloryMelee",TracerPtr) == 0)
-			{
-				A_Warp(TracerPtr,0,0,16,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE|WARPF_STOP);
-				A_ChangeFlag(NOCLIP,false);
-				A_ChangeFlag(NOINTERACTION,false);
-				A_ChangeFlag(NOBLOCKMAP,false);
-			}
+			if (CountInv("ExecutionToken",TracerPtr) || CountInv("DoGloryMelee",TracerPtr))
+			{ A_Stop; return state(0); }
+			if (GetDistance(true,TracerPtr) <= (sv_bonusrange < 24 ? 24 : sv_bonusrange))
+			{ A_Warp(TracerPtr,0,0,16,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE|WARPF_STOP);
+			  A_ChangeFlag(NOCLIP,false); A_ChangeFlag(NOINTERACTION,false); A_ChangeFlag(NOBLOCKMAP,false); }
+			else if (GetDistance(true,TracerPtr) <= sv_bonusrange + 32)
+			{ A_ChangeFlag(NOCLIP,true); A_FaceTracer(0,0,0,0,FAF_MIDDLE);
+			  A_SetTics(2); A_ChangeVelocity(cos(-pitch)*PSpeed,0,sin(pitch)*PSpeed,CVF_RELATIVE|CVF_REPLACE); }
+			else
+			{ A_Stop; A_ChangeFlag(NOCLIP,false); }          // stop coasting when out of band
 			return state(0);
 		}
 		Loop
@@ -231,7 +219,7 @@ ACTOR GK_CrueltyAPBonus : PB_CrueltyAPBonus
 			if (user_timer >= DelayVacuum)
 			{
 				A_RearrangePointers(DefPtr,DefPtr,NullPtr,4);
-				if (A_CheckProximity("Null","PlayerPawn",RadiusPull,1,CPXF_CHECKSIGHT|CPXF_SETTRACER|CPXF_ANCESTOR))
+				if (A_CheckProximity("Null","PlayerPawn",(sv_bonusrange + 32 < RadiusPull) ? RadiusPull : (sv_bonusrange + 32),1,CPXF_CHECKSIGHT|CPXF_SETTRACER|CPXF_ANCESTOR))
 				{
 					return state("Suckage");
 				}
@@ -258,18 +246,16 @@ ACTOR GK_CrueltyAPBonus : PB_CrueltyAPBonus
 		}
 		"####" "#" 1 bright
 		{
-			if (GetDistance(true,TracerPtr) <= sv_bonusrange + 32 && CountInv("ExecutionToken",TracerPtr) == 0 && CountInv("DoGloryMelee",TracerPtr) == 0)
-			{
-				A_ChangeFlag(NOCLIP,true);
-				A_FaceTracer(0,0,0,0,FAF_MIDDLE);
-			}
-			if (GetDistance(true,TracerPtr) <= sv_bonusrange && CountInv("ExecutionToken",TracerPtr) == 0 && CountInv("DoGloryMelee",TracerPtr) == 0)
-			{
-				A_Warp(TracerPtr,0,0,16,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE|WARPF_STOP);
-				A_ChangeFlag(NOCLIP,false);
-				A_ChangeFlag(NOINTERACTION,false);
-				A_ChangeFlag(NOBLOCKMAP,false);
-			}
+			if (CountInv("ExecutionToken",TracerPtr) || CountInv("DoGloryMelee",TracerPtr))
+			{ A_Stop; return state(0); }
+			if (GetDistance(true,TracerPtr) <= (sv_bonusrange < 24 ? 24 : sv_bonusrange))
+			{ A_Warp(TracerPtr,0,0,16,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE|WARPF_STOP);
+			  A_ChangeFlag(NOCLIP,false); A_ChangeFlag(NOINTERACTION,false); A_ChangeFlag(NOBLOCKMAP,false); }
+			else if (GetDistance(true,TracerPtr) <= sv_bonusrange + 32)
+			{ A_ChangeFlag(NOCLIP,true); A_FaceTracer(0,0,0,0,FAF_MIDDLE);
+			  A_SetTics(2); A_ChangeVelocity(cos(-pitch)*PSpeed,0,sin(pitch)*PSpeed,CVF_RELATIVE|CVF_REPLACE); }
+			else
+			{ A_Stop; A_ChangeFlag(NOCLIP,false); }          // stop coasting when out of band
 			return state(0);
 		}
 		BON4 B 3 bright
@@ -286,18 +272,16 @@ ACTOR GK_CrueltyAPBonus : PB_CrueltyAPBonus
 		}
 		"####" "#" 1 bright
 		{
-			if (GetDistance(true,TracerPtr) <= sv_bonusrange + 32 && CountInv("ExecutionToken",TracerPtr) == 0 && CountInv("DoGloryMelee",TracerPtr) == 0)
-			{
-				A_ChangeFlag(NOCLIP,true);
-				A_FaceTracer(0,0,0,0,FAF_MIDDLE);
-			}
-			if (GetDistance(true,TracerPtr) <= sv_bonusrange && CountInv("ExecutionToken",TracerPtr) == 0 && CountInv("DoGloryMelee",TracerPtr) == 0)
-			{
-				A_Warp(TracerPtr,0,0,16,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE|WARPF_STOP);
-				A_ChangeFlag(NOCLIP,false);
-				A_ChangeFlag(NOINTERACTION,false);
-				A_ChangeFlag(NOBLOCKMAP,false);
-			}
+			if (CountInv("ExecutionToken",TracerPtr) || CountInv("DoGloryMelee",TracerPtr))
+			{ A_Stop; return state(0); }
+			if (GetDistance(true,TracerPtr) <= (sv_bonusrange < 24 ? 24 : sv_bonusrange))
+			{ A_Warp(TracerPtr,0,0,16,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE|WARPF_STOP);
+			  A_ChangeFlag(NOCLIP,false); A_ChangeFlag(NOINTERACTION,false); A_ChangeFlag(NOBLOCKMAP,false); }
+			else if (GetDistance(true,TracerPtr) <= sv_bonusrange + 32)
+			{ A_ChangeFlag(NOCLIP,true); A_FaceTracer(0,0,0,0,FAF_MIDDLE);
+			  A_SetTics(2); A_ChangeVelocity(cos(-pitch)*PSpeed,0,sin(pitch)*PSpeed,CVF_RELATIVE|CVF_REPLACE); }
+			else
+			{ A_Stop; A_ChangeFlag(NOCLIP,false); }          // stop coasting when out of band
 			return state(0);
 		}
 		BON4 C 3 bright
@@ -314,18 +298,16 @@ ACTOR GK_CrueltyAPBonus : PB_CrueltyAPBonus
 		}
 		"####" "#" 1 bright
 		{
-			if (GetDistance(true,TracerPtr) <= sv_bonusrange + 32 && CountInv("ExecutionToken",TracerPtr) == 0 && CountInv("DoGloryMelee",TracerPtr) == 0)
-			{
-				A_ChangeFlag(NOCLIP,true);
-				A_FaceTracer(0,0,0,0,FAF_MIDDLE);
-			}
-			if (GetDistance(true,TracerPtr) <= sv_bonusrange && CountInv("ExecutionToken",TracerPtr) == 0 && CountInv("DoGloryMelee",TracerPtr) == 0)
-			{
-				A_Warp(TracerPtr,0,0,16,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE|WARPF_STOP);
-				A_ChangeFlag(NOCLIP,false);
-				A_ChangeFlag(NOINTERACTION,false);
-				A_ChangeFlag(NOBLOCKMAP,false);
-			}
+			if (CountInv("ExecutionToken",TracerPtr) || CountInv("DoGloryMelee",TracerPtr))
+			{ A_Stop; return state(0); }
+			if (GetDistance(true,TracerPtr) <= (sv_bonusrange < 24 ? 24 : sv_bonusrange))
+			{ A_Warp(TracerPtr,0,0,16,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE|WARPF_STOP);
+			  A_ChangeFlag(NOCLIP,false); A_ChangeFlag(NOINTERACTION,false); A_ChangeFlag(NOBLOCKMAP,false); }
+			else if (GetDistance(true,TracerPtr) <= sv_bonusrange + 32)
+			{ A_ChangeFlag(NOCLIP,true); A_FaceTracer(0,0,0,0,FAF_MIDDLE);
+			  A_SetTics(2); A_ChangeVelocity(cos(-pitch)*PSpeed,0,sin(pitch)*PSpeed,CVF_RELATIVE|CVF_REPLACE); }
+			else
+			{ A_Stop; A_ChangeFlag(NOCLIP,false); }          // stop coasting when out of band
 			return state(0);
 		}
 		BON4 B 3 bright
@@ -342,18 +324,16 @@ ACTOR GK_CrueltyAPBonus : PB_CrueltyAPBonus
 		}
 		"####" "#" 1 bright
 		{
-			if (GetDistance(true,TracerPtr) <= sv_bonusrange + 32 && CountInv("ExecutionToken",TracerPtr) == 0 && CountInv("DoGloryMelee",TracerPtr) == 0)
-			{
-				A_ChangeFlag(NOCLIP,true);
-				A_FaceTracer(0,0,0,0,FAF_MIDDLE);
-			}
-			if (GetDistance(true,TracerPtr) <= sv_bonusrange && CountInv("ExecutionToken",TracerPtr) == 0 && CountInv("DoGloryMelee",TracerPtr) == 0)
-			{
-				A_Warp(TracerPtr,0,0,16,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE|WARPF_STOP);
-				A_ChangeFlag(NOCLIP,false);
-				A_ChangeFlag(NOINTERACTION,false);
-				A_ChangeFlag(NOBLOCKMAP,false);
-			}
+			if (CountInv("ExecutionToken",TracerPtr) || CountInv("DoGloryMelee",TracerPtr))
+			{ A_Stop; return state(0); }
+			if (GetDistance(true,TracerPtr) <= (sv_bonusrange < 24 ? 24 : sv_bonusrange))
+			{ A_Warp(TracerPtr,0,0,16,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE|WARPF_STOP);
+			  A_ChangeFlag(NOCLIP,false); A_ChangeFlag(NOINTERACTION,false); A_ChangeFlag(NOBLOCKMAP,false); }
+			else if (GetDistance(true,TracerPtr) <= sv_bonusrange + 32)
+			{ A_ChangeFlag(NOCLIP,true); A_FaceTracer(0,0,0,0,FAF_MIDDLE);
+			  A_SetTics(2); A_ChangeVelocity(cos(-pitch)*PSpeed,0,sin(pitch)*PSpeed,CVF_RELATIVE|CVF_REPLACE); }
+			else
+			{ A_Stop; A_ChangeFlag(NOCLIP,false); }          // stop coasting when out of band
 			return state(0);
 		}
 		Loop

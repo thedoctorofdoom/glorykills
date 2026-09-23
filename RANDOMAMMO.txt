@@ -20,7 +20,7 @@ ACTOR CartridgePinata : CartridgeBonus
 			if (user_timer >= DelayVacuum)
 			{
 				A_RearrangePointers(DefPtr,DefPtr,NullPtr,4);
-				if (A_CheckProximity("Null","PlayerPawn",RadiusPull,1,CPXF_CHECKSIGHT|CPXF_SETTRACER|CPXF_ANCESTOR))
+				if (A_CheckProximity("Null","PlayerPawn",(sv_ammorange + 32 > RadiusPull) ? (sv_ammorange + 32) : RadiusPull,1,CPXF_CHECKSIGHT|CPXF_SETTRACER|CPXF_ANCESTOR))
 				{
 					return state("Suckage");
 				}
@@ -45,6 +45,20 @@ ACTOR CartridgePinata : CartridgeBonus
 				return state(0);
 			}
 		}
+		"####" "#" 1
+		{
+			if (CountInv("ExecutionToken",TracerPtr) || CountInv("DoGloryMelee",TracerPtr))
+			{ A_Stop; return state(0); }
+			if (GetDistance(true,TracerPtr) <= (sv_ammorange < 24 ? 24 : sv_ammorange))
+			{ A_Warp(TracerPtr,0,0,16,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE|WARPF_STOP);
+			  A_ChangeFlag(NOCLIP,false); A_ChangeFlag(NOINTERACTION,false); A_ChangeFlag(NOBLOCKMAP,false); }
+			else if (GetDistance(true,TracerPtr) <= sv_ammorange + 32)
+			{ A_ChangeFlag(NOCLIP,true); A_FaceTracer(0,0,0,0,FAF_MIDDLE);
+			  A_SetTics(2); A_ChangeVelocity(cos(-pitch)*PSpeed,0,sin(pitch)*PSpeed,CVF_RELATIVE|CVF_REPLACE); }
+			else
+			{ A_Stop; A_ChangeFlag(NOCLIP,false); }
+			return state(0);
+		}
 		PINA N 4
 		{
 			if(user_curtime > user_timer)
@@ -59,18 +73,16 @@ ACTOR CartridgePinata : CartridgeBonus
 		}
 		"####" "#" 1
 		{
-			if (GetDistance(true,TracerPtr) <= sv_ammorange + 32 && CountInv("ExecutionToken",TracerPtr) == 0 && CountInv("DoGloryMelee",TracerPtr) == 0)
-			{
-				A_ChangeFlag(NOCLIP,true);
-				A_FaceTracer(0,0,0,0,FAF_MIDDLE);
-			}
-			if (GetDistance(true,TracerPtr) <= sv_ammorange && CountInv("ExecutionToken",TracerPtr) == 0 && CountInv("DoGloryMelee",TracerPtr) == 0)
-			{
-				A_Warp(TracerPtr,0,0,16,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE|WARPF_STOP);
-				A_ChangeFlag(NOCLIP,false);
-				A_ChangeFlag(NOINTERACTION,false);
-				A_ChangeFlag(NOBLOCKMAP,false);
-			}
+			if (CountInv("ExecutionToken",TracerPtr) || CountInv("DoGloryMelee",TracerPtr))
+			{ A_Stop; return state(0); }
+			if (GetDistance(true,TracerPtr) <= (sv_ammorange < 24 ? 24 : sv_ammorange))
+			{ A_Warp(TracerPtr,0,0,16,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE|WARPF_STOP);
+			  A_ChangeFlag(NOCLIP,false); A_ChangeFlag(NOINTERACTION,false); A_ChangeFlag(NOBLOCKMAP,false); }
+			else if (GetDistance(true,TracerPtr) <= sv_ammorange + 32)
+			{ A_ChangeFlag(NOCLIP,true); A_FaceTracer(0,0,0,0,FAF_MIDDLE);
+			  A_SetTics(2); A_ChangeVelocity(cos(-pitch)*PSpeed,0,sin(pitch)*PSpeed,CVF_RELATIVE|CVF_REPLACE); }
+			else
+			{ A_Stop; A_ChangeFlag(NOCLIP,false); }
 			return state(0);
 		}
 	Loop	
@@ -99,7 +111,7 @@ ACTOR ClipPinata : ClipBonus
 			if (user_timer >= DelayVacuum)
 			{
 				A_RearrangePointers(DefPtr,DefPtr,NullPtr,4);
-				if (A_CheckProximity("Null","PlayerPawn",RadiusPull,1,CPXF_CHECKSIGHT|CPXF_SETTRACER|CPXF_ANCESTOR))
+				if (A_CheckProximity("Null","PlayerPawn",(sv_ammorange + 32 > RadiusPull) ? (sv_ammorange + 32) : RadiusPull,1,CPXF_CHECKSIGHT|CPXF_SETTRACER|CPXF_ANCESTOR))
 				{
 					return state("Suckage");
 				}
@@ -124,6 +136,20 @@ ACTOR ClipPinata : ClipBonus
 				return state(0);
 			}
 		}
+		"####" "#" 1
+		{
+			if (CountInv("ExecutionToken",TracerPtr) || CountInv("DoGloryMelee",TracerPtr))
+			{ A_Stop; return state(0); }
+			if (GetDistance(true,TracerPtr) <= (sv_ammorange < 24 ? 24 : sv_ammorange))
+			{ A_Warp(TracerPtr,0,0,16,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE|WARPF_STOP);
+			  A_ChangeFlag(NOCLIP,false); A_ChangeFlag(NOINTERACTION,false); A_ChangeFlag(NOBLOCKMAP,false); }
+			else if (GetDistance(true,TracerPtr) <= sv_ammorange + 32)
+			{ A_ChangeFlag(NOCLIP,true); A_FaceTracer(0,0,0,0,FAF_MIDDLE);
+			  A_SetTics(2); A_ChangeVelocity(cos(-pitch)*PSpeed,0,sin(pitch)*PSpeed,CVF_RELATIVE|CVF_REPLACE); }
+			else
+			{ A_Stop; A_ChangeFlag(NOCLIP,false); }
+			return state(0);
+		}
 		PINA J 4
 		{
 			if(user_curtime > user_timer)
@@ -138,18 +164,16 @@ ACTOR ClipPinata : ClipBonus
 		}
 		"####" "#" 1
 		{
-			if (GetDistance(true,TracerPtr) <= sv_ammorange + 32 && CountInv("ExecutionToken",TracerPtr) == 0 && CountInv("DoGloryMelee",TracerPtr) == 0)
-			{
-				A_ChangeFlag(NOCLIP,true);
-				A_FaceTracer(0,0,0,0,FAF_MIDDLE);
-			}
-			if (GetDistance(true,TracerPtr) <= sv_ammorange && CountInv("ExecutionToken",TracerPtr) == 0 && CountInv("DoGloryMelee",TracerPtr) == 0)
-			{
-				A_Warp(TracerPtr,0,0,16,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE|WARPF_STOP);
-				A_ChangeFlag(NOCLIP,false);
-				A_ChangeFlag(NOINTERACTION,false);
-				A_ChangeFlag(NOBLOCKMAP,false);
-			}
+			if (CountInv("ExecutionToken",TracerPtr) || CountInv("DoGloryMelee",TracerPtr))
+			{ A_Stop; return state(0); }
+			if (GetDistance(true,TracerPtr) <= (sv_ammorange < 24 ? 24 : sv_ammorange))
+			{ A_Warp(TracerPtr,0,0,16,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE|WARPF_STOP);
+			  A_ChangeFlag(NOCLIP,false); A_ChangeFlag(NOINTERACTION,false); A_ChangeFlag(NOBLOCKMAP,false); }
+			else if (GetDistance(true,TracerPtr) <= sv_ammorange + 32)
+			{ A_ChangeFlag(NOCLIP,true); A_FaceTracer(0,0,0,0,FAF_MIDDLE);
+			  A_SetTics(2); A_ChangeVelocity(cos(-pitch)*PSpeed,0,sin(pitch)*PSpeed,CVF_RELATIVE|CVF_REPLACE); }
+			else
+			{ A_Stop; A_ChangeFlag(NOCLIP,false); }
 			return state(0);
 		}
 	Loop	
@@ -178,7 +202,7 @@ ACTOR ShellPinata : ShellBonus
 			if (user_timer >= DelayVacuum)
 			{
 				A_RearrangePointers(DefPtr,DefPtr,NullPtr,4);
-				if (A_CheckProximity("Null","PlayerPawn",RadiusPull,1,CPXF_CHECKSIGHT|CPXF_SETTRACER|CPXF_ANCESTOR))
+				if (A_CheckProximity("Null","PlayerPawn",(sv_ammorange + 32 > RadiusPull) ? (sv_ammorange + 32) : RadiusPull,1,CPXF_CHECKSIGHT|CPXF_SETTRACER|CPXF_ANCESTOR))
 				{
 					return state("Suckage");
 				}
@@ -203,6 +227,20 @@ ACTOR ShellPinata : ShellBonus
 				return state(0);
 			}
 		}
+		"####" "#" 1
+		{
+			if (CountInv("ExecutionToken",TracerPtr) || CountInv("DoGloryMelee",TracerPtr))
+			{ A_Stop; return state(0); }
+			if (GetDistance(true,TracerPtr) <= (sv_ammorange < 24 ? 24 : sv_ammorange))
+			{ A_Warp(TracerPtr,0,0,16,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE|WARPF_STOP);
+			  A_ChangeFlag(NOCLIP,false); A_ChangeFlag(NOINTERACTION,false); A_ChangeFlag(NOBLOCKMAP,false); }
+			else if (GetDistance(true,TracerPtr) <= sv_ammorange + 32)
+			{ A_ChangeFlag(NOCLIP,true); A_FaceTracer(0,0,0,0,FAF_MIDDLE);
+			  A_SetTics(2); A_ChangeVelocity(cos(-pitch)*PSpeed,0,sin(pitch)*PSpeed,CVF_RELATIVE|CVF_REPLACE); }
+			else
+			{ A_Stop; A_ChangeFlag(NOCLIP,false); }
+			return state(0);
+		}
 		PINA M 4
 		{
 			if(user_curtime > user_timer)
@@ -215,20 +253,18 @@ ACTOR ShellPinata : ShellBonus
 				return state(0);
 			}
 		}
-	"####" "#" 1
+		"####" "#" 1
 		{
-			if (GetDistance(true,TracerPtr) <= sv_ammorange + 32 && CountInv("ExecutionToken",TracerPtr) == 0 && CountInv("DoGloryMelee",TracerPtr) == 0)
-			{
-				A_ChangeFlag(NOCLIP,true);
-				A_FaceTracer(0,0,0,0,FAF_MIDDLE);
-			}
-			if (GetDistance(true,TracerPtr) <= sv_ammorange && CountInv("ExecutionToken",TracerPtr) == 0 && CountInv("DoGloryMelee",TracerPtr) == 0)
-			{
-				A_Warp(TracerPtr,0,0,16,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE|WARPF_STOP);
-				A_ChangeFlag(NOCLIP,false);
-				A_ChangeFlag(NOINTERACTION,false);
-				A_ChangeFlag(NOBLOCKMAP,false);
-			}
+			if (CountInv("ExecutionToken",TracerPtr) || CountInv("DoGloryMelee",TracerPtr))
+			{ A_Stop; return state(0); }
+			if (GetDistance(true,TracerPtr) <= (sv_ammorange < 24 ? 24 : sv_ammorange))
+			{ A_Warp(TracerPtr,0,0,16,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE|WARPF_STOP);
+			  A_ChangeFlag(NOCLIP,false); A_ChangeFlag(NOINTERACTION,false); A_ChangeFlag(NOBLOCKMAP,false); }
+			else if (GetDistance(true,TracerPtr) <= sv_ammorange + 32)
+			{ A_ChangeFlag(NOCLIP,true); A_FaceTracer(0,0,0,0,FAF_MIDDLE);
+			  A_SetTics(2); A_ChangeVelocity(cos(-pitch)*PSpeed,0,sin(pitch)*PSpeed,CVF_RELATIVE|CVF_REPLACE); }
+			else
+			{ A_Stop; A_ChangeFlag(NOCLIP,false); }
 			return state(0);
 		}
 	Loop	
@@ -257,7 +293,7 @@ ACTOR RocketPinata : RocketBonus
 			if (user_timer >= DelayVacuum)
 			{
 				A_RearrangePointers(DefPtr,DefPtr,NullPtr,4);
-				if (A_CheckProximity("Null","PlayerPawn",RadiusPull,1,CPXF_CHECKSIGHT|CPXF_SETTRACER|CPXF_ANCESTOR))
+				if (A_CheckProximity("Null","PlayerPawn",(sv_ammorange + 32 > RadiusPull) ? (sv_ammorange + 32) : RadiusPull,1,CPXF_CHECKSIGHT|CPXF_SETTRACER|CPXF_ANCESTOR))
 				{
 					return state("Suckage");
 				}
@@ -282,6 +318,20 @@ ACTOR RocketPinata : RocketBonus
 				return state(0);
 			}
 		}
+		"####" "#" 1
+		{
+			if (CountInv("ExecutionToken",TracerPtr) || CountInv("DoGloryMelee",TracerPtr))
+			{ A_Stop; return state(0); }
+			if (GetDistance(true,TracerPtr) <= (sv_ammorange < 24 ? 24 : sv_ammorange))
+			{ A_Warp(TracerPtr,0,0,16,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE|WARPF_STOP);
+			  A_ChangeFlag(NOCLIP,false); A_ChangeFlag(NOINTERACTION,false); A_ChangeFlag(NOBLOCKMAP,false); }
+			else if (GetDistance(true,TracerPtr) <= sv_ammorange + 32)
+			{ A_ChangeFlag(NOCLIP,true); A_FaceTracer(0,0,0,0,FAF_MIDDLE);
+			  A_SetTics(2); A_ChangeVelocity(cos(-pitch)*PSpeed,0,sin(pitch)*PSpeed,CVF_RELATIVE|CVF_REPLACE); }
+			else
+			{ A_Stop; A_ChangeFlag(NOCLIP,false); }
+			return state(0);
+		}
 		PINA L 4
 		{
 			if(user_curtime > user_timer)
@@ -296,18 +346,16 @@ ACTOR RocketPinata : RocketBonus
 		}
 		"####" "#" 1
 		{
-			if (GetDistance(true,TracerPtr) <= sv_ammorange + 32 && CountInv("ExecutionToken",TracerPtr) == 0 && CountInv("DoGloryMelee",TracerPtr) == 0)
-			{
-				A_ChangeFlag(NOCLIP,true);
-				A_FaceTracer(0,0,0,0,FAF_MIDDLE);
-			}
-			if (GetDistance(true,TracerPtr) <= sv_ammorange && CountInv("ExecutionToken",TracerPtr) == 0 && CountInv("DoGloryMelee",TracerPtr) == 0)
-			{
-				A_Warp(TracerPtr,0,0,16,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE|WARPF_STOP);
-				A_ChangeFlag(NOCLIP,false);
-				A_ChangeFlag(NOINTERACTION,false);
-				A_ChangeFlag(NOBLOCKMAP,false);
-			}
+			if (CountInv("ExecutionToken",TracerPtr) || CountInv("DoGloryMelee",TracerPtr))
+			{ A_Stop; return state(0); }
+			if (GetDistance(true,TracerPtr) <= (sv_ammorange < 24 ? 24 : sv_ammorange))
+			{ A_Warp(TracerPtr,0,0,16,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE|WARPF_STOP);
+			  A_ChangeFlag(NOCLIP,false); A_ChangeFlag(NOINTERACTION,false); A_ChangeFlag(NOBLOCKMAP,false); }
+			else if (GetDistance(true,TracerPtr) <= sv_ammorange + 32)
+			{ A_ChangeFlag(NOCLIP,true); A_FaceTracer(0,0,0,0,FAF_MIDDLE);
+			  A_SetTics(2); A_ChangeVelocity(cos(-pitch)*PSpeed,0,sin(pitch)*PSpeed,CVF_RELATIVE|CVF_REPLACE); }
+			else
+			{ A_Stop; A_ChangeFlag(NOCLIP,false); }
 			return state(0);
 		}
 	Loop	
@@ -336,7 +384,7 @@ ACTOR CellPinata : CellBonus
 			if (user_timer >= DelayVacuum)
 			{
 				A_RearrangePointers(DefPtr,DefPtr,NullPtr,4);
-				if (A_CheckProximity("Null","PlayerPawn",RadiusPull,1,CPXF_CHECKSIGHT|CPXF_SETTRACER|CPXF_ANCESTOR))
+				if (A_CheckProximity("Null","PlayerPawn",(sv_ammorange + 32 > RadiusPull) ? (sv_ammorange + 32) : RadiusPull,1,CPXF_CHECKSIGHT|CPXF_SETTRACER|CPXF_ANCESTOR))
 				{
 					return state("Suckage");
 				}
@@ -361,6 +409,20 @@ ACTOR CellPinata : CellBonus
 				return state(0);
 			}
 		}
+		"####" "#" 1
+		{
+			if (CountInv("ExecutionToken",TracerPtr) || CountInv("DoGloryMelee",TracerPtr))
+			{ A_Stop; return state(0); }
+			if (GetDistance(true,TracerPtr) <= (sv_ammorange < 24 ? 24 : sv_ammorange))
+			{ A_Warp(TracerPtr,0,0,16,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE|WARPF_STOP);
+			  A_ChangeFlag(NOCLIP,false); A_ChangeFlag(NOINTERACTION,false); A_ChangeFlag(NOBLOCKMAP,false); }
+			else if (GetDistance(true,TracerPtr) <= sv_ammorange + 32)
+			{ A_ChangeFlag(NOCLIP,true); A_FaceTracer(0,0,0,0,FAF_MIDDLE);
+			  A_SetTics(2); A_ChangeVelocity(cos(-pitch)*PSpeed,0,sin(pitch)*PSpeed,CVF_RELATIVE|CVF_REPLACE); }
+			else
+			{ A_Stop; A_ChangeFlag(NOCLIP,false); }
+			return state(0);
+		}
 		PINA K 4
 		{
 			if(user_curtime > user_timer)
@@ -375,18 +437,16 @@ ACTOR CellPinata : CellBonus
 		}
 		"####" "#" 1
 		{
-			if (GetDistance(true,TracerPtr) <= sv_ammorange + 32 && CountInv("ExecutionToken",TracerPtr) == 0 && CountInv("DoGloryMelee",TracerPtr) == 0)
-			{
-				A_ChangeFlag(NOCLIP,true);
-				A_FaceTracer(0,0,0,0,FAF_MIDDLE);
-			}
-			if (GetDistance(true,TracerPtr) <= sv_ammorange && CountInv("ExecutionToken",TracerPtr) == 0 && CountInv("DoGloryMelee",TracerPtr) == 0)
-			{
-				A_Warp(TracerPtr,0,0,16,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE|WARPF_STOP);
-				A_ChangeFlag(NOCLIP,false);
-				A_ChangeFlag(NOINTERACTION,false);
-				A_ChangeFlag(NOBLOCKMAP,false);
-			}
+			if (CountInv("ExecutionToken",TracerPtr) || CountInv("DoGloryMelee",TracerPtr))
+			{ A_Stop; return state(0); }
+			if (GetDistance(true,TracerPtr) <= (sv_ammorange < 24 ? 24 : sv_ammorange))
+			{ A_Warp(TracerPtr,0,0,16,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE|WARPF_STOP);
+			  A_ChangeFlag(NOCLIP,false); A_ChangeFlag(NOINTERACTION,false); A_ChangeFlag(NOBLOCKMAP,false); }
+			else if (GetDistance(true,TracerPtr) <= sv_ammorange + 32)
+			{ A_ChangeFlag(NOCLIP,true); A_FaceTracer(0,0,0,0,FAF_MIDDLE);
+			  A_SetTics(2); A_ChangeVelocity(cos(-pitch)*PSpeed,0,sin(pitch)*PSpeed,CVF_RELATIVE|CVF_REPLACE); }
+			else
+			{ A_Stop; A_ChangeFlag(NOCLIP,false); }
 			return state(0);
 		}
 	Loop	
@@ -415,7 +475,7 @@ ACTOR GrenadePinata : GrenadeBonus
 			if (user_timer >= DelayVacuum)
 			{
 				A_RearrangePointers(DefPtr,DefPtr,NullPtr,4);
-				if (A_CheckProximity("Null","PlayerPawn",RadiusPull,1,CPXF_CHECKSIGHT|CPXF_SETTRACER|CPXF_ANCESTOR))
+				if (A_CheckProximity("Null","PlayerPawn",(sv_ammorange + 32 > RadiusPull) ? (sv_ammorange + 32) : RadiusPull,1,CPXF_CHECKSIGHT|CPXF_SETTRACER|CPXF_ANCESTOR))
 				{
 					return state("Suckage");
 				}
@@ -440,6 +500,20 @@ ACTOR GrenadePinata : GrenadeBonus
 				return state(0);
 			}
 		}
+		"####" "#" 1
+		{
+			if (CountInv("ExecutionToken",TracerPtr) || CountInv("DoGloryMelee",TracerPtr))
+			{ A_Stop; return state(0); }
+			if (GetDistance(true,TracerPtr) <= (sv_ammorange < 24 ? 24 : sv_ammorange))
+			{ A_Warp(TracerPtr,0,0,16,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE|WARPF_STOP);
+			  A_ChangeFlag(NOCLIP,false); A_ChangeFlag(NOINTERACTION,false); A_ChangeFlag(NOBLOCKMAP,false); }
+			else if (GetDistance(true,TracerPtr) <= sv_ammorange + 32)
+			{ A_ChangeFlag(NOCLIP,true); A_FaceTracer(0,0,0,0,FAF_MIDDLE);
+			  A_SetTics(2); A_ChangeVelocity(cos(-pitch)*PSpeed,0,sin(pitch)*PSpeed,CVF_RELATIVE|CVF_REPLACE); }
+			else
+			{ A_Stop; A_ChangeFlag(NOCLIP,false); }
+			return state(0);
+		}
 		PINA G 4
 		{
 			if(user_curtime > user_timer)
@@ -454,18 +528,16 @@ ACTOR GrenadePinata : GrenadeBonus
 		}
 		"####" "#" 1
 		{
-			if (GetDistance(true,TracerPtr) <= sv_ammorange + 32 && CountInv("ExecutionToken",TracerPtr) == 0 && CountInv("DoGloryMelee",TracerPtr) == 0)
-			{
-				A_ChangeFlag(NOCLIP,true);
-				A_FaceTracer(0,0,0,0,FAF_MIDDLE);
-			}
-			if (GetDistance(true,TracerPtr) <= sv_ammorange && CountInv("ExecutionToken",TracerPtr) == 0 && CountInv("DoGloryMelee",TracerPtr) == 0)
-			{
-				A_Warp(TracerPtr,0,0,16,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE|WARPF_STOP);
-				A_ChangeFlag(NOCLIP,false);
-				A_ChangeFlag(NOINTERACTION,false);
-				A_ChangeFlag(NOBLOCKMAP,false);
-			}
+			if (CountInv("ExecutionToken",TracerPtr) || CountInv("DoGloryMelee",TracerPtr))
+			{ A_Stop; return state(0); }
+			if (GetDistance(true,TracerPtr) <= (sv_ammorange < 24 ? 24 : sv_ammorange))
+			{ A_Warp(TracerPtr,0,0,16,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE|WARPF_STOP);
+			  A_ChangeFlag(NOCLIP,false); A_ChangeFlag(NOINTERACTION,false); A_ChangeFlag(NOBLOCKMAP,false); }
+			else if (GetDistance(true,TracerPtr) <= sv_ammorange + 32)
+			{ A_ChangeFlag(NOCLIP,true); A_FaceTracer(0,0,0,0,FAF_MIDDLE);
+			  A_SetTics(2); A_ChangeVelocity(cos(-pitch)*PSpeed,0,sin(pitch)*PSpeed,CVF_RELATIVE|CVF_REPLACE); }
+			else
+			{ A_Stop; A_ChangeFlag(NOCLIP,false); }
 			return state(0);
 		}
 		Loop	
@@ -494,7 +566,7 @@ ACTOR GasPinata : GasBonus
 			if (user_timer >= DelayVacuum)
 			{
 				A_RearrangePointers(DefPtr,DefPtr,NullPtr,4);
-				if (A_CheckProximity("Null","PlayerPawn",RadiusPull,1,CPXF_CHECKSIGHT|CPXF_SETTRACER|CPXF_ANCESTOR))
+				if (A_CheckProximity("Null","PlayerPawn",(sv_ammorange + 32 > RadiusPull) ? (sv_ammorange + 32) : RadiusPull,1,CPXF_CHECKSIGHT|CPXF_SETTRACER|CPXF_ANCESTOR))
 				{
 					return state("Suckage");
 				}
@@ -519,6 +591,20 @@ ACTOR GasPinata : GasBonus
 				return state(0);
 			}
 		}
+		"####" "#" 1
+		{
+			if (CountInv("ExecutionToken",TracerPtr) || CountInv("DoGloryMelee",TracerPtr))
+			{ A_Stop; return state(0); }
+			if (GetDistance(true,TracerPtr) <= (sv_ammorange < 24 ? 24 : sv_ammorange))
+			{ A_Warp(TracerPtr,0,0,16,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE|WARPF_STOP);
+			  A_ChangeFlag(NOCLIP,false); A_ChangeFlag(NOINTERACTION,false); A_ChangeFlag(NOBLOCKMAP,false); }
+			else if (GetDistance(true,TracerPtr) <= sv_ammorange + 32)
+			{ A_ChangeFlag(NOCLIP,true); A_FaceTracer(0,0,0,0,FAF_MIDDLE);
+			  A_SetTics(2); A_ChangeVelocity(cos(-pitch)*PSpeed,0,sin(pitch)*PSpeed,CVF_RELATIVE|CVF_REPLACE); }
+			else
+			{ A_Stop; A_ChangeFlag(NOCLIP,false); }
+			return state(0);
+		}
 		PINA H 4
 		{
 			if(user_curtime > user_timer)
@@ -533,18 +619,16 @@ ACTOR GasPinata : GasBonus
 		}
 		"####" "#" 1
 		{
-			if (GetDistance(true,TracerPtr) <= sv_ammorange + 32 && CountInv("ExecutionToken",TracerPtr) == 0 && CountInv("DoGloryMelee",TracerPtr) == 0)
-			{
-				A_ChangeFlag(NOCLIP,true);
-				A_FaceTracer(0,0,0,0,FAF_MIDDLE);
-			}
-			if (GetDistance(true,TracerPtr) <= sv_ammorange && CountInv("ExecutionToken",TracerPtr) == 0 && CountInv("DoGloryMelee",TracerPtr) == 0)
-			{
-				A_Warp(TracerPtr,0,0,16,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE|WARPF_STOP);
-				A_ChangeFlag(NOCLIP,false);
-				A_ChangeFlag(NOINTERACTION,false);
-				A_ChangeFlag(NOBLOCKMAP,false);
-			}
+			if (CountInv("ExecutionToken",TracerPtr) || CountInv("DoGloryMelee",TracerPtr))
+			{ A_Stop; return state(0); }
+			if (GetDistance(true,TracerPtr) <= (sv_ammorange < 24 ? 24 : sv_ammorange))
+			{ A_Warp(TracerPtr,0,0,16,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE|WARPF_STOP);
+			  A_ChangeFlag(NOCLIP,false); A_ChangeFlag(NOINTERACTION,false); A_ChangeFlag(NOBLOCKMAP,false); }
+			else if (GetDistance(true,TracerPtr) <= sv_ammorange + 32)
+			{ A_ChangeFlag(NOCLIP,true); A_FaceTracer(0,0,0,0,FAF_MIDDLE);
+			  A_SetTics(2); A_ChangeVelocity(cos(-pitch)*PSpeed,0,sin(pitch)*PSpeed,CVF_RELATIVE|CVF_REPLACE); }
+			else
+			{ A_Stop; A_ChangeFlag(NOCLIP,false); }
 			return state(0);
 		}
 		Loop	
@@ -573,7 +657,7 @@ ACTOR StunGrenadePinata : StunGrenadeBonus
 			if (user_timer >= DelayVacuum)
 			{
 				A_RearrangePointers(DefPtr,DefPtr,NullPtr,4);
-				if (A_CheckProximity("Null","PlayerPawn",RadiusPull,1,CPXF_CHECKSIGHT|CPXF_SETTRACER|CPXF_ANCESTOR))
+				if (A_CheckProximity("Null","PlayerPawn",(sv_ammorange + 32 > RadiusPull) ? (sv_ammorange + 32) : RadiusPull,1,CPXF_CHECKSIGHT|CPXF_SETTRACER|CPXF_ANCESTOR))
 				{
 					return state("Suckage");
 				}
@@ -598,6 +682,20 @@ ACTOR StunGrenadePinata : StunGrenadeBonus
 				return state(0);
 			}
 		}
+		"####" "#" 1
+		{
+			if (CountInv("ExecutionToken",TracerPtr) || CountInv("DoGloryMelee",TracerPtr))
+			{ A_Stop; return state(0); }
+			if (GetDistance(true,TracerPtr) <= (sv_ammorange < 24 ? 24 : sv_ammorange))
+			{ A_Warp(TracerPtr,0,0,16,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE|WARPF_STOP);
+			  A_ChangeFlag(NOCLIP,false); A_ChangeFlag(NOINTERACTION,false); A_ChangeFlag(NOBLOCKMAP,false); }
+			else if (GetDistance(true,TracerPtr) <= sv_ammorange + 32)
+			{ A_ChangeFlag(NOCLIP,true); A_FaceTracer(0,0,0,0,FAF_MIDDLE);
+			  A_SetTics(2); A_ChangeVelocity(cos(-pitch)*PSpeed,0,sin(pitch)*PSpeed,CVF_RELATIVE|CVF_REPLACE); }
+			else
+			{ A_Stop; A_ChangeFlag(NOCLIP,false); }
+			return state(0);
+		}
 		PINA S 4
 		{
 			if(user_curtime > user_timer)
@@ -612,18 +710,16 @@ ACTOR StunGrenadePinata : StunGrenadeBonus
 		}
 		"####" "#" 1
 		{
-			if (GetDistance(true,TracerPtr) <= sv_ammorange + 32 && CountInv("ExecutionToken",TracerPtr) == 0 && CountInv("DoGloryMelee",TracerPtr) == 0)
-			{
-				A_ChangeFlag(NOCLIP,true);
-				A_FaceTracer(0,0,0,0,FAF_MIDDLE);
-			}
-			if (GetDistance(true,TracerPtr) <= sv_ammorange && CountInv("ExecutionToken",TracerPtr) == 0 && CountInv("DoGloryMelee",TracerPtr) == 0)
-			{
-				A_Warp(TracerPtr,0,0,16,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE|WARPF_STOP);
-				A_ChangeFlag(NOCLIP,false);
-				A_ChangeFlag(NOINTERACTION,false);
-				A_ChangeFlag(NOBLOCKMAP,false);
-			}
+			if (CountInv("ExecutionToken",TracerPtr) || CountInv("DoGloryMelee",TracerPtr))
+			{ A_Stop; return state(0); }
+			if (GetDistance(true,TracerPtr) <= (sv_ammorange < 24 ? 24 : sv_ammorange))
+			{ A_Warp(TracerPtr,0,0,16,0,WARPF_NOCHECKPOSITION|WARPF_INTERPOLATE|WARPF_STOP);
+			  A_ChangeFlag(NOCLIP,false); A_ChangeFlag(NOINTERACTION,false); A_ChangeFlag(NOBLOCKMAP,false); }
+			else if (GetDistance(true,TracerPtr) <= sv_ammorange + 32)
+			{ A_ChangeFlag(NOCLIP,true); A_FaceTracer(0,0,0,0,FAF_MIDDLE);
+			  A_SetTics(2); A_ChangeVelocity(cos(-pitch)*PSpeed,0,sin(pitch)*PSpeed,CVF_RELATIVE|CVF_REPLACE); }
+			else
+			{ A_Stop; A_ChangeFlag(NOCLIP,false); }
 			return state(0);
 		}
 		Loop	
