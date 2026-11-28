@@ -23,7 +23,7 @@ class GK_EquipmentHandler : EventHandler
 			}
 
 			let pbWeap = PB_WeaponBase(weap);
-			if (pbWeap && pbWeap.executingEnemy)
+			if (pbWeap && (pbWeap.executingEnemy || pbWeap.usingEquipment || pbWeap.usingMelee))
 			{
 				prevGloryMelee[i] = hasGloryMelee;
 				continue;

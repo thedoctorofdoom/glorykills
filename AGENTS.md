@@ -96,7 +96,7 @@ DECORATE                         ZSCRIPT.zc (Version "5.0")
 | File | Role |
 |------|------|
 | `GloryKills/BaseWeapon_Glorykill.zsc` | `extend class PB_WeaponBase` — glory kill execution logic (`PB_ExecuteGK()`), the `GK_ExecutionHandlerString()` execution dispatcher (see Compatibility Notes), Crucible weapon states, Blood Punch states, Equipment Launcher states (Flame Belch / Ice Bomb), QuickMelee override |
-| `GloryKills/GK_EquipmentHandler.zsc` | `EventHandler` — routes inventory token signals to weapon states each tick. Uses a `bool[] prevGloryMelee` array for rising-edge detection of `DoGloryMelee` (Crucible key press) and routes to `GloryMelee` state; detects `DoShoulderCannon` and routes to `FireShoulderCannon`. Guard checks: skips if player is dead (`health <= 0`), has `CantDoAction`, or weapon's `executingEnemy` is true |
+| `GloryKills/GK_EquipmentHandler.zsc` | `EventHandler` — routes inventory token signals to weapon states each tick. Uses a `bool[] prevGloryMelee` array for rising-edge detection of `DoGloryMelee` (Crucible key press) and routes to `GloryMelee` state; detects `DoShoulderCannon` and routes to `FireShoulderCannon`. Guard checks: skips if player is dead (`health <= 0`), has `CantDoAction`, or weapon's `executingEnemy`, `usingEquipment`, or `usingMelee` is true |
 | `Weapons/BaseWeapon_Melee.zsc` | `extend class PB_WeaponBase` — melee combat system: knife attacks, kicks (standard/air/slide/drop), barrel interactions, bloody knife overlays. Includes `GloryKills/BaseWeapon_Glorykill.zsc`. Overrides PB's own `BaseWeapon_Melee.zsc` via VFS |
 | `Weapons/BaseWeapon_Functions.zsc` | **DELETED** — was a stale copy of PB's own file; shipping it in the addon overrode PB's updated version via the VFS, breaking PB features. PB's own version is loaded from PB's archive. Do NOT re-add this file. |
 | `Monsters/*.zc` | Monster GK replacement classes (see Monster Pattern below) |
@@ -336,7 +336,7 @@ Scripts 6000-6005 are used. Avoid conflicts with PB's own ACS scripts. The alias
 
 ## Compatibility Notes
 
-This **`PB_Staging` branch** targets **Project Brutality’s upstream `PB_Staging` branch** — a moving development line. It is **not** maintained against PB `master` or tagged releases such as 0.4.1A; pairing this add-on with those builds may break as upstream diverges. Re-verify hooks and parents whenever you update your PB checkout.
+This **`PB_Staging` branch** targets **Project Brutality’s upstream `PB_Staging` branch** — a moving development line. It is **not** maintained against PB `master` or tagged releases such as 0.4.1A; pairing this add-on with those builds may break as upstream diverges. Re-verify hooks and parents whenever you update your PB checkout. The last verified baseline is the 2026-11-28 Nov 2026 zip (upstream tip `302a59a`, PR #1518); see the Nov 28 2026 sync section below.
 
 Key compatibility points (assumed true for a current `PB_Staging` sync; confirm against your PB tree):
 
@@ -348,6 +348,18 @@ Key compatibility points (assumed true for a current `PB_Staging` sync; confirm 
 - `BaseWeapon_Functions.zsc` must **not** be shipped in the add-on — PB’s own version must load from PB’s archive; shipping a stale override breaks PB features
 - `PB_Execute()` is `action void` as of the Sept 2026 sync. Do not write `return PB_Execute();` — it no longer yields a state to jump to, and PB's own `BaseWeapon_Melee.zsc` calls it bare
 - Any file the add-on shares a path with in PB overrides PB's copy, since the add-on loads last. Keep the shared-path list to `BaseWeapon_Melee.zsc` only. Ten stale `Graphics/Weapons/Plasma Rifle/PLSAMMO*.png` files were removed in the Sept 2026 sync for exactly this reason — they were silently replacing PB's plasma rifle ammo HUD
+
+### Nov 28 2026 sync (Nov 2026 zip, tip `302a59a`) — current baseline
+
+Smoke-tested 2026-11-28 against `d:\Emulators and ROMs\Doom\builds\Project Brutality Staging Nov 2026\Project_Brutality-PB_Staging.zip` (upstream tip `302a59a`, PR #1518, dated 2026-11-25, encompassing the PR #1516/#1517 equipment refactor and PR #1518 rocket/vile jumping fix). UZDoom 5.0.3 compiled cleanly (`script parsing took`, probe echo) and entered `MAP01` with zero GloryKills script errors or warnings.
+
+- **PB equipment overlay refactor (`PB_Equipment` / `PSP_EQUIPMENTLAYER = -90`, PR #1516–#1517):** Upstream moved handed PB equipment (`FragGrenade`, `StunGrenade`, `ProximityMine`, `Leech`) off `PSP_WEAPON` onto overlay `-90` (plus `-91` for `LeechBeam`), holding `PSP_WEAPON` in `UsingEquipment` with `usingEquipment = true` and ending with `PB_ReThrow()` forcibly resetting layer `1` to `GoingToReady2`. GloryKills was not migrated onto `PB_Equipment` (Flame Belch and Ice Bomb remain on `puke 6003` / `puke 6005` and `FireShoulderCannon` / `UseFlameBelch` / `UseIceBomb`), **but `GK_EquipmentHandler.zsc` now guards on `pbWeap.usingEquipment || pbWeap.usingMelee` in addition to `pbWeap.executingEnemy`** (matching PB's `Melee_Equipment_Handler_Overlay`). Without that guard, triggering Crucible or Flame Belch / Ice Bomb during a PB grenade/mine/stun/leech animation overwrote `PSP_WEAPON` while overlay `-90` kept running, causing `PB_ReThrow()` to abort Crucible mid-deploy (eating a `CrucibleEnergy` charge) or reset the weapon mid-throw.
+- **Equipment ammo classes relocated (same class names):** `PB_GrenadeAmmo` and `PB_StunGrenadeAmmo` moved from `zscript/Items/Ammo/AmmoExplosive.zsc` into `zscript/Weapons/Equipment/{FragGrenade,StunGrenade}.zs` under the same names, so `zscript/AmmoBonus.zsc` remains valid.
+- **MAP07 / boss-death `CheckReplacee` (`PBHandler.zc`, commit `9dbd139`):** Upstream updated `PB_EventHandler.CheckReplacee` for the renamed `PB_Cyberdemon`, `PB_Baron`, `PB_Arachnotron`, and `PB_Mancubus`. Verified against UZDoom 5.0's `PClassActor::GetReplacee` (`src/gamedata/info.cpp`), which recurses through static `replaces` chains (`PB_*GK` → `PB_*` → `PB_EventHandler.CheckReplacee` → vanilla boss class), so no duplicate `CheckReplacee` handler is needed in GloryKills.
+- **`Death.Fire` / `Death.Flames` / `Death.Burn` → `Death.Incinerate`:** Commit `4069cba` aliased fire deaths to `Death.Incinerate` and removed the `DeathFireLong` / running-burn branches. All 275 `Goto Super::` targets across GloryKills were verified against the Nov 24 tree with zero dangling labels.
+- **Rocket/vile jumping fix (`0c88ad3`, PR #1518):** Player `Mass` changed (`500` → `200`) and `PB_Archvile`/`PB_Hellion` `A_VileAttack` calls gained explicit thrust args. `PB_ArchvileGK`/`PB_HellionGK` inherit attack states directly and pick up the fix automatically.
+- **`actorCanBeExecuted()` (`eefde41`):** Now returns false for `bFRIENDLY`. `PB_ExecuteGK()` does not call it — the call site stays commented out — so friendly glory kills still run, and PB's red execution frame will not show for them. Do not wire that call back in unless a future log requires it.
+- **VFS override & bespoke execution dispatcher:** `zscript/Weapons/BaseWeapon_Melee.zsc` has zero upstream drift against `302a59a`. `PB_ExecutionHandlerString()`'s 7-class case list (`PB_Zombieman`, `PB_PistolZombieman1`, `PB_HelmetZombieman`, `PB_PistolZombieman2`, `PB_Imp`, `PB_ShotgunGuy`, `PB_Cacodemon`) is unchanged and still matches `GK_ExecutionHandlerString()`.
 
 ### PB's native `pb_ExecutionHandler` (May 2026 sync)
 
@@ -368,7 +380,7 @@ They are selected by `PB_ExecutionHandlerString()` in PB's `BaseWeapon_Functions
 
 The add-on works around this with `GK_ExecutionHandlerString()` in [zscript/GloryKills/BaseWeapon_Glorykill.zsc](zscript/GloryKills/BaseWeapon_Glorykill.zsc), which maps the GK names onto the same PB helpers and defers to `PB_ExecutionHandlerString()` for everything else. `PB_ExecuteGK()` calls the GK dispatcher instead of PB's.
 
-**This is the single most fragile PB coupling in the add-on. On every PB_Staging sync, diff PB's `PB_ExecutionHandlerString()` case list against `GK_ExecutionHandlerString()`.** If PB adds a bespoke fatality for a monster GloryKills replaces, the add-on must add the matching `...GK` case or that animation will never play. New cases fail silently — the generic execution still runs, so nothing errors and nothing appears in a smoke-test log.
+**This is the single most fragile PB coupling in the add-on. On every PB_Staging sync, diff PB's `PB_ExecutionHandlerString()` case list against `GK_ExecutionHandlerString()`.** If PB adds a bespoke fatality for a monster GloryKills replaces, the add-on must add the matching `...GK` case or that animation will never play. New cases fail silently — the generic execution still runs, so nothing errors and nothing appears in a smoke-test log. Re-checked against the Nov 28 2026 zip (tip `302a59a`): the case list was unchanged.
 
 Deliberately mirror PB's case list rather than testing `monster is 'PB_Whatever'`: `PB_ShotgunGuyHelmet` and `PB_RiotShieldGuy` descend from `PB_ShotgunGuy` but PB routes them to its default branch, and an inheritance test would silently promote them to the bespoke shotgun fatalities.
 
